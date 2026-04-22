@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srebrna Pracownia – Biżuteria ze srebra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --silver:    #90c4e8;
+      --silver-dk: #3a7ab5;
+      --silver-lt: #deeef8;
+      --dark:      #1a1a1a;
+      --text:      #333;
+      --white:     #ffffff;
+      --section-gap: 5rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(152, 245, 220, 0.97);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--silver-lt);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1.8rem;
+      font-family: 'MedievalSharp', serif;
+      font-weight: bold;
+      -webkit-text-stroke: 0.5px currentColor;
+      text-shadow: 0.3px 0 0 currentColor, -0.3px 0 0 currentColor;
+      letter-spacing: .08em;
+      word-spacing: .4em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--silver-dk); }
+    .nav-logo .logo-main {
+      font-size: 2.8rem;
+      color: var(--dark);
+      -webkit-text-stroke: 1.2px currentColor;
+      text-shadow: 0.5px 0 0 currentColor, -0.5px 0 0 currentColor;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: .9rem;
+      letter-spacing: .04em;
+      padding: .25em .7em;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(152, 245, 220, 0.97);
+      border-color: rgba(100, 200, 170, 0.97);
+      color: var(--dark);
+    }
+
+    .lang-btn {
+      background: none;
+      border: 1.5px solid var(--dark);
+      color: var(--dark);
+      font-family: inherit;
+      font-size: .8rem;
+      font-weight: bold;
+      letter-spacing: .1em;
+      padding: .3em .8em;
+      border-radius: 2em;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      margin-left: .5rem;
+    }
+
+    .lang-btn:hover { background: var(--dark); color: var(--white); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+      transition: all .3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; right: 1rem;
+      background: var(--white);
+      border: 1px solid var(--silver-lt);
+      border-radius: 6px;
+      padding: .8rem 1.2rem;
+      z-index: 199;
+      box-shadow: 0 4px 16px rgba(0,0,0,.1);
+      width: auto;
+      min-width: 160px;
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1rem;
+      letter-spacing: .04em;
+      display: inline-block;
+      padding: .25em .7em;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      transition: background .2s, border-color .2s;
+    }
+
+    .mobile-menu a:hover {
+      background: rgba(152, 245, 220, 0.97);
+      border-color: rgba(100, 200, 170, 0.97);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background-image: url('nagłówek.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(235, 248, 255, 0.52);
+    }
+
+    .hero-content { position: relative; max-width: 680px; }
+
+    .hero-badge {
+      display: block;
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #003580;
+      border: none;
+      padding: 0;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: #000;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      font-weight: bold;
+    }
+
+    #hero h1 em { font-style: normal; color: #003580; }
+
+    #hero p {
+      font-size: 1.15rem;
+      color: #111;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .8em 2.2em;
+      border: 2px solid #000;
+      color: #000;
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .2s, color .2s;
+      border-radius: 2em;
+    }
+
+    .btn:hover { background: #000; color: var(--white); }
+
+    /* ── O NAS ── */
+    #o-nas {
+      padding: var(--section-gap) 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--silver-dk);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--dark);
+      font-weight: normal;
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .about-text p { color: #2a5a8a; margin-bottom: 1rem; }
+
+    .about-label {
+      display: inline-block;
+      font-family: 'MedievalSharp', serif;
+      font-size: 1.8rem !important;
+      font-weight: bold;
+      -webkit-text-stroke: 0.6px currentColor;
+      color: #000 !important;
+      letter-spacing: .05em;
+      text-transform: none;
+      background: rgba(152, 245, 220, 0.97);
+      padding: .3em .9em;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--silver-lt);
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    .stat-card .num {
+      font-size: 2rem;
+      color: var(--dark);
+      font-weight: bold;
+      display: block;
+    }
+
+    .stat-card .lbl {
+      font-size: .78rem;
+      color: var(--silver-dk);
+      letter-spacing: .05em;
+    }
+
+    /* ── PRODUKTY ── */
+    #produkty {
+      background: var(--white);
+      padding: var(--section-gap) 4rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header.left {
+      text-align: left;
+      max-width: 100%;
+      margin: 0 0 2rem 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      border: 2px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.10);
+      border-color: var(--silver);
+    }
+
+    .card.active {
+      border-color: var(--dark);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: .6rem;
+      font-weight: normal;
+    }
+
+    .card p { font-size: .88rem; color: #3a6a9a; }
+
+    .card .card-hint {
+      margin-top: .8rem;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--silver-dk);
+    }
+
+    /* ── GALERIA ── */
+    #galeria {
+      padding: var(--section-gap) 4rem;
+    }
+
+    .gallery-tabs {
+      display: flex;
+      gap: .75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .tab-btn {
+      padding: .45em 1.4em;
+      border: 1.5px solid var(--silver);
+      background: none;
+      color: var(--silver-dk);
+      font-family: inherit;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2em;
+      transition: background .18s, color .18s, border-color .18s;
+    }
+
+    .tab-btn:hover {
+      background: var(--silver-lt);
+      border-color: var(--silver-dk);
+      color: var(--dark);
+    }
+
+    .tab-btn.active {
+      background: rgba(152, 245, 220, 0.97);
+      border-color: rgba(100, 200, 170, 0.97);
+      color: var(--dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      display: none;
+    }
+
+    .gallery-item.visible { display: block; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+      background: var(--silver-lt);
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      transition: background .25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover .overlay {
+      background: rgba(0,0,0,.22);
+    }
+
+    .overlay-icon {
+      color: white;
+      font-size: 1.8rem;
+      opacity: 0;
+      transform: scale(.7);
+      transition: opacity .25s, transform .25s;
+    }
+
+    .gallery-item:hover .overlay-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0,0,0,.88);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(90vw, 700px);
+      max-height: 90vh;
+    }
+
+    .lightbox-inner img {
+      display: block;
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -2.4rem;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: .25rem .5rem;
+    }
+
+    .lb-close:hover { color: var(--silver); }
+
+    .lb-prev, .lb-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,.15);
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: .6rem .9rem;
+      border-radius: 3px;
+      transition: background .2s;
+    }
+
+    .lb-prev { left: -3.2rem; }
+    .lb-next { right: -3.2rem; }
+
+    .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,.3); }
+
+    .lb-caption {
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      font-size: .82rem;
+      margin-top: .6rem;
+      letter-spacing: .04em;
+    }
+
+    /* ── PROCES ── */
+    #proces {
+      background: var(--white);
+      padding: var(--section-gap) 4rem;
+    }
+
+    #proces .inner {
+      width: 100%;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .step { text-align: center; }
+
+    .step-num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--silver);
+      color: var(--silver-dk);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .step h4 { font-size: .95rem; color: var(--dark); margin-bottom: .4rem; }
+    .step p  { font-size: .84rem; color: #3a6a9a; }
+
+    /* ── KONTAKT ── */
+    #kontakt {
+      background: rgba(152, 245, 220, 0.97);
+      color: var(--dark);
+      padding: .6rem 2rem;
+      text-align: center;
+    }
+
+    #kontakt .section-label { color: var(--dark); }
+    #kontakt .section-title { color: var(--dark); }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .contact-item .ci-label {
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #3a7ab5;
+      font-weight: bold;
+      margin-bottom: .4rem;
+    }
+
+    .contact-item a,
+    .contact-item p {
+      color: var(--dark);
+      text-decoration: none;
+      font-size: .95rem;
+    }
+
+    .contact-item a:hover { color: var(--silver); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d2d45;
+      color: #90c4e8;
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: .8rem;
+      letter-spacing: .04em;
+    }
+
+    /* ── RESPONSIVE ── */
+
+    /* Tablet poziomo / mały desktop */
+    @media (max-width: 1024px) {
+      #o-nas, #produkty, #galeria, #proces { padding: var(--section-gap) 2rem; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Tablet pionowo */
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .lb-prev { left: -.1rem; }
+      .lb-next { right: -.1rem; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      #o-nas { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    /* Telefon / mały tablet */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      #o-nas {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 1rem;
+      }
+
+      .about-visual { grid-template-columns: repeat(2, 1fr); }
+
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+
+      .cards { grid-template-columns: 1fr; }
+
+      .steps { grid-template-columns: 1fr 1fr; }
+
+      #hero h1 { font-size: clamp(1.8rem, 8vw, 3rem); }
+
+      .contact-grid { flex-direction: column; align-items: center; gap: 1rem; }
+
+      .about-label { font-size: 1.4rem !important; }
+
+      #o-nas, #produkty, #galeria, #proces {
+        padding: 3rem 1rem;
+      }
+    }
+
+    /* Mały telefon */
+    @media (max-width: 400px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .about-label { font-size: 1.2rem !important; }
+      .nav-logo { font-size: 1.2rem; }
+      .logo-main { font-size: 1.8rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero"><span class="logo-main">Srebrna</span> <span>Pracownia</span></a>
+  <ul class="nav-links">
+    <li><a href="#o-nas"    data-pl="O nas"        data-en="About us">O nas</a></li>
+    <li><a href="#produkty" data-pl="Produkty"      data-en="Products">Produkty</a></li>
+    <li><a href="#galeria"  data-pl="Galeria"       data-en="Gallery">Galeria</a></li>
+    <li><a href="#proces"   data-pl="Jak pracujemy" data-en="How we work">Jak pracujemy</a></li>
+    <li><a href="#kontakt"  data-pl="Kontakt"       data-en="Contact">Kontakt</a></li>
+  </ul>
+  <button class="hamburger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <button class="lang-btn" id="langBtn">EN</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#o-nas"    onclick="closeMenu()" data-pl="O nas"        data-en="About us">O nas</a></li>
+    <li><a href="#produkty" onclick="closeMenu()" data-pl="Produkty"      data-en="Products">Produkty</a></li>
+    <li><a href="#galeria"  onclick="closeMenu()" data-pl="Galeria"       data-en="Gallery">Galeria</a></li>
+    <li><a href="#proces"   onclick="closeMenu()" data-pl="Jak pracujemy" data-en="How we work">Jak pracujemy</a></li>
+    <li><a href="#kontakt"  onclick="closeMenu()" data-pl="Kontakt"       data-en="Contact">Kontakt</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <h1 data-pl="Biżuteria, która<br><em>opowiada historię</em>" data-en="Jewelry that<br><em>tells a story</em>">Biżuteria, która<br><em>opowiada historię</em></h1>
+    <p data-pl="Tworzymy unikatowe kolczyki, bransoletki i naszyjniki ze srebrnych prefabrykatów — łącząc rzemiosło z nowoczesnym designem." data-en="We create unique earrings, bracelets and necklaces from silver prefabricates — combining craftsmanship with modern design.">Tworzymy unikatowe kolczyki, bransoletki i naszyjniki ze srebrnych prefabrykatów — łącząc rzemiosło z nowoczesnym designem.</p>
+    <div class="hero-badge" data-pl="Rękodzieło ze srebra" data-en="Silver Handcraft">Rękodzieło ze srebra</div>
+    <a href="#produkty" class="btn" data-pl="Zobacz kolekcję" data-en="See the collection">Zobacz kolekcję</a>
+  </div>
+</section>
+
+<!-- O NAS -->
+<section id="o-nas">
+  <div class="about-text">
+    <p class="section-label about-label" data-pl="O nas" data-en="About us">O nas</p>
+    <h2 class="section-title" data-pl="Pasja do srebra od lat" data-en="A passion for silver for years">Pasja do srebra od lat</h2>
+    <p data-pl="Srebrna Pracownia to rodzinna firma z wieloletnim doświadczeniem w obróbce srebra. Pracujemy na wysokiej jakości srebrnych prefabrykatach, które ręcznie przekształcamy w piękne ozdoby." data-en="Silver Workshop is a family business with years of experience in silver crafting. We work with high quality silver prefabricates, which we manually transform into beautiful pieces of jewelry.">Srebrna Pracownia to rodzinna firma z wieloletnim doświadczeniem w obróbce srebra. Pracujemy na wysokiej jakości srebrnych prefabrykatach, które ręcznie przekształcamy w piękne ozdoby.</p>
+    <p data-pl="Każdy wyrób opuszcza nasz warsztat po drobiazgowej kontroli jakości — dlatego nasze klientki wracają do nas po kolejne kolekcje." data-en="Every piece leaves our workshop after meticulous quality control — which is why our customers return for more collections.">Każdy wyrób opuszcza nasz warsztat po drobiazgowej kontroli jakości — dlatego nasze klientki wracają do nas po kolejne kolekcje.</p>
+  </div>
+  <div class="about-visual">
+    <div class="stat-card"><span class="num">15+</span><span class="lbl" data-pl="lat doświadczenia" data-en="years of experience">lat doświadczenia</span></div>
+    <div class="stat-card"><span class="num">500+</span><span class="lbl" data-pl="wzorów w ofercie" data-en="designs available">wzorów w ofercie</span></div>
+    <div class="stat-card"><span class="num">100%</span><span class="lbl" data-pl="srebro 925" data-en="925 silver">srebro 925</span></div>
+    <div class="stat-card"><span class="num" data-pl="Ręczna" data-en="Hand">Ręczna</span><span class="lbl" data-pl="robota" data-en="made">robota</span></div>
+  </div>
+</section>
+
+<!-- PRODUKTY -->
+<section id="produkty">
+  <div class="section-header left">
+    <p class="section-label about-label" data-pl="Nasze wyroby" data-en="Our Products">Nasze wyroby</p>
+  </div>
+  <div class="cards">
+    <div class="card" onclick="openGallery('kolczyki')">
+      <span class="card-icon">💎</span>
+      <h3 data-pl="Kolczyki" data-en="Earrings">Kolczyki</h3>
+      <p data-pl="Wiszące, sztyfty, kółka — klasyczne i nowoczesne formy z detalami." data-en="Dangles, studs, hoops — classic and modern forms with fine details.">Wiszące, sztyfty, kółka — klasyczne i nowoczesne formy z detalami.</p>
+      <p class="card-hint" data-pl="Zobacz zdjęcia →" data-en="See photos →">Zobacz zdjęcia →</p>
+    </div>
+    <div class="card" onclick="openGallery('bransoletki')">
+      <span class="card-icon">✨</span>
+      <h3 data-pl="Bransoletki" data-en="Bracelets">Bransoletki</h3>
+      <p data-pl="Delikatne łańcuszki, sztywne obręcze i bransoletki z zawieszkami." data-en="Delicate chains, rigid bangles and charm bracelets.">Delikatne łańcuszki, sztywne obręcze i bransoletki z zawieszkami.</p>
+      <p class="card-hint" data-pl="Zobacz zdjęcia →" data-en="See photos →">Zobacz zdjęcia →</p>
+    </div>
+    <div class="card" onclick="openGallery('naszyjniki')">
+      <span class="card-icon">🔗</span>
+      <h3 data-pl="Naszyjniki" data-en="Necklaces">Naszyjniki</h3>
+      <p data-pl="Różne długości i wzory — od minimalistycznych po bardziej ozdobne." data-en="Various lengths and patterns — from minimalist to more decorative.">Różne długości i wzory — od minimalistycznych po bardziej ozdobne.</p>
+      <p class="card-hint" data-pl="Zobacz zdjęcia →" data-en="See photos →">Zobacz zdjęcia →</p>
+    </div>
+    <div class="card" onclick="openGallery('pierscionki')">
+      <span class="card-icon">💍</span>
+      <h3 data-pl="Pierścionki" data-en="Rings">Pierścionki</h3>
+      <p data-pl="Gładkie obrączki, z kamieniami i wzorzyste, dostępne w wielu rozmiarach." data-en="Plain bands, gemstone and patterned rings, available in many sizes.">Gładkie obrączki, z kamieniami i wzorzyste, dostępne w wielu rozmiarach.</p>
+      <p class="card-hint" data-pl="Zobacz zdjęcia →" data-en="See photos →">Zobacz zdjęcia →</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="section-header left">
+    <p class="section-label about-label" data-pl="Galeria" data-en="Gallery">Galeria</p>
+  </div>
+
+  <div class="gallery-tabs">
+    <button class="tab-btn active" onclick="filterGallery('wszystkie', this)" data-pl="Wszystkie" data-en="All">Wszystkie</button>
+    <button class="tab-btn" onclick="filterGallery('kolczyki', this)" data-pl="Kolczyki" data-en="Earrings">Kolczyki</button>
+    <button class="tab-btn" onclick="filterGallery('bransoletki', this)" data-pl="Bransoletki" data-en="Bracelets">Bransoletki</button>
+    <button class="tab-btn" onclick="filterGallery('naszyjniki', this)" data-pl="Naszyjniki" data-en="Necklaces">Naszyjniki</button>
+    <button class="tab-btn" onclick="filterGallery('pierscionki', this)" data-pl="Pierścionki" data-en="Rings">Pierścionki</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- KOLCZYKI -->
+    <div class="gallery-item visible" data-cat="kolczyki" data-caption="Srebrne kolczyki w pudełku">
+      <img src="https://images.pexels.com/photos/16242338/pexels-photo-16242338.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrne kolczyki w pudełku" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="kolczyki" data-caption="Srebrne kolczyki">
+      <img src="https://images.pexels.com/photos/6158/silver-wedding-jewellery-earrings.jpg?auto=compress&cs=tinysrgb&w=600" alt="Srebrne kolczyki" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="kolczyki" data-caption="Srebrne kolczyki na białym tle">
+      <img src="https://images.pexels.com/photos/5370641/pexels-photo-5370641.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrne kolczyki na białym tle" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="kolczyki" data-caption="Zestaw srebrnych kolczyków">
+      <img src="https://images.pexels.com/photos/908184/pexels-photo-908184.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Zestaw srebrnych kolczyków" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+
+    <!-- BRANSOLETKI -->
+    <div class="gallery-item visible" data-cat="bransoletki" data-caption="Srebrna bransoletka z kamieniami">
+      <img src="https://images.pexels.com/photos/266621/pexels-photo-266621.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrna bransoletka z kamieniami" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="bransoletki" data-caption="Srebrna bransoletka koralikowa">
+      <img src="https://images.pexels.com/photos/4974343/pexels-photo-4974343.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrna bransoletka koralikowa" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="bransoletki" data-caption="Srebrna biżuteria">
+      <img src="https://images.pexels.com/photos/25403219/pexels-photo-25403219.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrna biżuteria" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="bransoletki" data-caption="Srebrny łańcuszek z bliska">
+      <img src="https://images.pexels.com/photos/145683/pexels-photo-145683.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrny łańcuszek z bliska" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+
+    <!-- NASZYJNIKI -->
+    <div class="gallery-item visible" data-cat="naszyjniki" data-caption="Srebrny naszyjnik z sercem">
+      <img src="https://images.pexels.com/photos/19985613/pexels-photo-19985613.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrny naszyjnik z sercem" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="naszyjniki" data-caption="Srebrny łańcuszek kubański">
+      <img src="https://images.pexels.com/photos/16124758/pexels-photo-16124758.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrny łańcuszek kubański" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="naszyjniki" data-caption="Srebrna zawieszka z diamentami">
+      <img src="https://images.pexels.com/photos/5370650/pexels-photo-5370650.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrna zawieszka z diamentami" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="naszyjniki" data-caption="Srebrny naszyjnik z krzyżykiem">
+      <img src="https://images.pexels.com/photos/5199797/pexels-photo-5199797.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrny naszyjnik z krzyżykiem" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+
+    <!-- PIERŚCIONKI -->
+    <div class="gallery-item visible" data-cat="pierscionki" data-caption="Srebrny pierścionek z diamentem">
+      <img src="https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrny pierścionek z diamentem" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="pierscionki" data-caption="Srebrny pierścionek">
+      <img src="https://images.pexels.com/photos/1653227/pexels-photo-1653227.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrny pierścionek" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="pierscionki" data-caption="Srebrny pierścionek z perłą">
+      <img src="https://images.pexels.com/photos/1395306/pexels-photo-1395306.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Srebrny pierścionek z perłą" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+    <div class="gallery-item visible" data-cat="pierscionki" data-caption="Diamentowy srebrny pierścionek">
+      <img src="https://images.pexels.com/photos/750148/pexels-photo-750148.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Diamentowy srebrny pierścionek" loading="lazy" />
+      <div class="overlay"><span class="overlay-icon">&#9654;</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+  <div class="lightbox-inner">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="Zamknij">&#10005;</button>
+    <button class="lb-prev"  onclick="lbNav(-1)"        aria-label="Poprzednie">&#8592;</button>
+    <button class="lb-next"  onclick="lbNav(1)"         aria-label="Następne">&#8594;</button>
+    <img id="lbImg" src="" alt="" />
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+</div>
+
+<!-- PROCES -->
+<section id="proces">
+  <div class="inner">
+    <div class="section-header left">
+      <p class="section-label about-label" data-pl="Jak pracujemy" data-en="How we work">Jak pracujemy</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4 data-pl="Dobór materiału" data-en="Material selection">Dobór materiału</h4>
+        <p data-pl="Wybieramy srebrne prefabrykaty najwyższej jakości — srebro 925." data-en="We select the highest quality silver prefabricates — 925 silver.">Wybieramy srebrne prefabrykaty najwyższej jakości — srebro 925.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4 data-pl="Obróbka" data-en="Processing">Obróbka</h4>
+        <p data-pl="Ręczne formowanie, łączenie i wykończenie elementów." data-en="Manual forming, joining and finishing of elements.">Ręczne formowanie, łączenie i wykończenie elementów.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4 data-pl="Polerowanie" data-en="Polishing">Polerowanie</h4>
+        <p data-pl="Każdy wyrób jest starannie wypolerowany do perfekcyjnego połysku." data-en="Each piece is carefully polished to a perfect shine.">Każdy wyrób jest starannie wypolerowany do perfekcyjnego połysku.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4 data-pl="Kontrola jakości" data-en="Quality control">Kontrola jakości</h4>
+        <p data-pl="Drobiazgowy przegląd przed zapakowaniem i wysyłką." data-en="Thorough inspection before packaging and shipping.">Drobiazgowy przegląd przed zapakowaniem i wysyłką.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="contact-grid">
+    <div class="contact-item">
+      <p class="ci-label" data-pl="Telefon" data-en="Phone">Telefon</p>
+      <a href="tel:+48000000000">+48 000 000 000</a>
+    </div>
+    <div class="contact-item">
+      <p class="ci-label">E-mail</p>
+      <a href="mailto:kontakt@srebrnapracownia.pl">kontakt@srebrnapracownia.pl</a>
+    </div>
+    <div class="contact-item">
+      <p class="ci-label" data-pl="Adres" data-en="Address">Adres</p>
+      <p>ul. Przykładowa 1<br>00-000 Warszawa</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span data-pl="&copy; 2026 Srebrna Pracownia. Wszelkie prawa zastrzeżone." data-en="&copy; 2026 Srebrna Pracownia. All rights reserved.">&copy; 2026 Srebrna Pracownia. Wszelkie prawa zastrzeżone.</span>
+  <br><span data-pl="Zdjęcia:" data-en="Photos:">Zdjęcia:</span> <a href="https://www.pexels.com" target="_blank" rel="noopener" style="color:inherit;">Pexels</a>
+</footer>
+
+<script>
+  /* ── HAMBURGER ── */
+  const burger = document.getElementById('burger');
+  const menu   = document.getElementById('mobileMenu');
+
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+
+  function closeMenu() { menu.classList.remove('open'); }
+
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && e.target !== burger) menu.classList.remove('open');
+  });
+
+  /* ── GALERIA – filtrowanie ── */
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const show = cat === 'wszystkie' || item.dataset.cat === cat;
+      item.classList.toggle('visible', show);
+    });
+  }
+
+  function openGallery(cat) {
+    document.getElementById('galeria').scrollIntoView({ behavior: 'smooth' });
+
+    // lekkie opóźnienie żeby scroll się skończył przed zmianą filtra
+    setTimeout(() => {
+      const btn = [...document.querySelectorAll('.tab-btn')]
+        .find(b => b.textContent.trim().toLowerCase().replace('ś','s').replace('ó','o').replace('ń','n')
+          === cat.replace('ś','s').replace('ó','o').replace('ń','n'));
+      filterGallery(cat, btn);
+
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.card').forEach(c => {
+        if (c.getAttribute('onclick') && c.getAttribute('onclick').includes(cat)) c.classList.add('active');
+      });
+    }, 400);
+  }
+
+  /* ── LIGHTBOX ── */
+  let lbItems = [];
+  let lbIndex = 0;
+
+  function buildLbItems() {
+    lbItems = [...document.querySelectorAll('.gallery-item.visible')];
+  }
+
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      buildLbItems();
+      lbIndex = lbItems.indexOf(item);
+      showLb(lbIndex);
+    });
+  });
+
+  function showLb(i) {
+    const item = lbItems[i];
+    if (!item) return;
+    document.getElementById('lbImg').src = item.querySelector('img').src;
+    document.getElementById('lbImg').alt = item.dataset.caption || '';
+    document.getElementById('lbCaption').textContent = item.dataset.caption || '';
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeLightboxOnBg(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  }
+
+  function lbNav(dir) {
+    lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+    showLb(lbIndex);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  lbNav(-1);
+    if (e.key === 'ArrowRight') lbNav(1);
+  });
+
+  /* ── LANGUAGE SWITCHER ── */
+  let currentLang = 'pl';
+  document.getElementById('langBtn').addEventListener('click', () => {
+    currentLang = currentLang === 'pl' ? 'en' : 'pl';
+    document.getElementById('langBtn').textContent = currentLang === 'pl' ? 'EN' : 'PL';
+    document.querySelectorAll('[data-pl]').forEach(el => {
+      const text = el.dataset[currentLang];
+      if (text === undefined) return;
+      if (el.innerHTML.includes('<')) {
+        el.innerHTML = text;
+      } else {
+        el.textContent = text;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
